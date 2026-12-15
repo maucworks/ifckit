@@ -3,7 +3,7 @@
 All notable changes to this project will be documented in this file.
 Format: [Conventional Commits](https://www.conventionalcommits.org/) — `type(scope): description`
 
-## [Unreleased]
+## [0.6.0]
 
 ### Added — unsigned DPP manifest building (opt-in)
 
