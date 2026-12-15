@@ -51,6 +51,16 @@ def test_build_with_domain_and_meta():
     assert manifest["extensions"] == {"bim-ifc/1.0": meta}
 
 
+def test_meta_follows_custom_domain():
+    manifest = build_manifest(
+        {"project.ifc": IFC_BYTES},
+        domain="x-custom/1.0",
+        created=CREATED,
+        meta={"k": "v"},
+    )
+    assert manifest["extensions"] == {"x-custom/1.0": {"k": "v"}}
+
+
 def test_empty_artifacts_rejected():
     with pytest.raises(ValueError, match="at least one artifact"):
         build_manifest({})
