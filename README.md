@@ -43,6 +43,11 @@ Every `ifckit` release carries both: `geometrykit` (value types and NURBS)
 and `ifcopenshell` (IFC writer — imported unconditionally by the builder
 core; a hard install dependency). Requires Python 3.9+.
 
+`pip install ifckit[dpp]` adds delivery-provenance manifest building via
+`ifckit.provenance` (spec logic only, MIT `dpp-spec` 1.0.x). Import rule:
+core never imports `ifckit.provenance`; key handling and `dpp sign` live
+in the calling application, never in this library.
+
 ## Quick start: building
 
 ```python
