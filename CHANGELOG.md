@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 Format: [Conventional Commits](https://www.conventionalcommits.org/) — `type(scope): description`
 
+## [0.6.0]
+
+### Added — unsigned DPP manifest building (opt-in)
+
+- `feat(provenance)`: new `ifckit.provenance.build_manifest` constructs
+  unsigned `dpp/1.0` manifests from in-memory delivery bytes via the MIT
+  `dpp-spec` 1.0.x package (`pip install ifckit[dpp]`). Paths are vetted
+  before hashing, `manifest_id` is recomputed, domain metadata lands
+  under `extensions["bim-ifc/1.0"]`. Signing stays app-only: no key
+  handling, no signing backends, no subprocess in the library path.
+
 ## [0.5.0]
 
 ### Changed — hard ifcopenshell dependency
