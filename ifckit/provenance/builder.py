@@ -43,7 +43,7 @@ def build_manifest(
         description: Human-readable description of the delivery.
         created: UTC timestamp (``YYYY-MM-DDTHH:MM:SSZ``); now when omitted.
         meta: Domain metadata, stored under
-            ``extensions["bim-ifc/1.0"]`` when given.
+            ``extensions[<domain or "bim-ifc/1.0">]`` when given.
 
     Returns:
         Unsigned manifest dict: ``dpp/1.0``, no ``signature``, with a
@@ -68,5 +68,5 @@ def build_manifest(
     manifest = dpp_spec.new_manifest(created=created, domain=domain, description=description)
     manifest["artifacts"] = entries
     if meta is not None:
-        manifest["extensions"] = {DOMAIN_BIM_IFC: dict(meta)}
+        manifest["extensions"] = {(domain or DOMAIN_BIM_IFC): dict(meta)}
     return dpp_spec.recompute_id(manifest)
